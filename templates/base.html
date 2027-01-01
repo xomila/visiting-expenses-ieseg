@@ -1,0 +1,62 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Visiting Expenses{% endblock %} · IÉSEG</title>
+  <link rel="stylesheet" href="{% static 'css/ieseg.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'js/pages.js' %}" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="{% url 'home' %}" aria-label="Home">
+      <span class="brand-mark">IÉSEG<span class="dot"></span></span>
+      <span class="brand-name">Visiting Expenses</span>
+    </a>
+    {% if user.is_authenticated %}
+    <div class="who">
+      <span>{{ user.get_full_name|default:user.username }}</span>
+      {% if role %}<span class="role">{% if role == "fao" %}FAO{% else %}Professor{% endif %}</span>{% endif %}
+      <a href="{% url 'password_change' %}">Change my password</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linklike">Log out</button></form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+{% if user.is_authenticated %}
+<nav class="menu" aria-label="Main menu">
+  <div class="menu-inner">
+    {% with here=request.resolver_match.url_name %}
+    {% if role == "professor" %}
+      <a href="{% url 'my_claims' %}" class="{% if here == 'my_claims' or here == 'claim' or here == 'add_expense' or here == 'expense' %}on{% endif %}">My claims</a>
+      <a href="{% url 'new_claim' %}" class="{% if here == 'new_claim' %}on{% endif %}">New claim</a>
+    {% elif role == "fao" %}
+      <a href="{% url 'queue' %}" class="{% if here == 'queue' or here == 'review' %}on{% endif %}">Claims</a>
+      <a href="{% url 'export' %}" class="{% if here == 'export' %}on{% endif %}">Export</a>
+      <a href="{% url 'retention' %}" class="{% if here == 'retention' %}on{% endif %}">Receipts</a>
+      <a href="{% url 'outbox' %}" class="{% if here == 'outbox' %}on{% endif %}">Outbox</a>
+      <a href="{% url 'admin:claims_professor_changelist' %}">Professors</a>
+      <a href="{% url 'admin:claims_envelope_changelist' %}">Budget limits</a>
+    {% endif %}
+      <a href="{% url 'help' %}" class="{% if here == 'help' %}on{% endif %}">Help</a>
+    {% endwith %}
+  </div>
+</nav>
+{% endif %}
+<main>
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}<li class="msg msg-{{ message.tags }}">{{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="foot-inner">IÉSEG Visiting Expenses, a student prototype for the FAO (BMATD, 2026 - 2027). Not an official IÉSEG service.</div>
+</footer>
+</body>
+</html>

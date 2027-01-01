@@ -1,0 +1,15 @@
+{
+  "_about": "What a good reading of each sample receipt looks like. Every receipt is fictional and marked SPECIMEN. 01 to 06 replay the FAO's Excel example (moved to November 2026), 07 to 11 are a second visit with traps, 12 is an old reimbursed claim for the retention demo.",
+  "01_flight_aeronord_oslo_lille.pdf": {"vendor": "AeroNord", "date": "2026-11-02", "total": 450.00, "currency": "EUR", "kind": "plane", "city": "Oslo", "route": "Oslo to Lille", "itemized": true, "people": null},
+  "02_hotel_beffroi_lille.pdf": {"vendor": "Hôtel du Beffroi", "date": "2026-11-02", "total": 480.00, "currency": "EUR", "kind": "hotel", "city": "Lille", "route": null, "itemized": true, "people": null},
+  "03_supermarket_lunch_lille.jpg": {"vendor": "Marché Express", "date": "2026-11-03", "total": 12.00, "currency": "EUR", "kind": "meal", "city": "Lille", "route": null, "itemized": true, "people": null},
+  "04_restaurant_dinner_lille.jpg": {"vendor": "Le Comptoir du Vieux-Lille", "date": "2026-11-03", "total": 80.00, "currency": "EUR", "kind": "meal", "city": "Lille", "route": null, "itemized": true, "people": 2},
+  "05_card_slip_cafe.jpg": {"vendor": "Cafe Grains", "date": "2026-11-04", "total": 16.00, "currency": "EUR", "kind": "meal", "city": "Lille", "route": null, "itemized": false, "people": null},
+  "06_train_lille_paris.pdf": {"vendor": "RailNord", "date": "2026-11-06", "total": 40.00, "currency": "EUR", "kind": "train", "city": "Lille", "route": "Lille Flandres to Paris Nord", "itemized": true, "people": null},
+  "07_flight_mapleair_montreal_paris.pdf": {"vendor": "MapleAir", "date": "2026-11-22", "total": 1385.40, "currency": "CAD", "kind": "plane", "city": "Montréal", "route": "Montréal to Paris", "itemized": true, "people": null},
+  "08_hotel_arche_defense_paris.pdf": {"vendor": "Hôtel Grande Arche", "date": "2026-11-22", "total": 972.00, "currency": "EUR", "kind": "hotel", "city": "Puteaux", "route": null, "itemized": true, "people": null},
+  "09_metro_paris.png": {"vendor": "TransParis", "date": "2026-11-23", "total": 19.90, "currency": "EUR", "kind": "public_transport", "city": "La Défense", "route": null, "itemized": true, "people": null},
+  "10_weekend_brunch_paris.jpg": {"vendor": "Café des Arts", "date": "2026-11-28", "total": 23.50, "currency": "EUR", "kind": "meal", "city": "Paris", "route": null, "itemized": true, "people": 1},
+  "11_visa_fee_receipt.pdf": {"vendor": "VisaLine Services", "date": "2026-10-15", "total": 80.00, "currency": "EUR", "kind": "visa", "city": "Montréal", "route": null, "itemized": true, "people": null},
+  "12_metro_paris_june.png": {"vendor": "TransParis", "date": "2026-06-08", "total": 19.90, "currency": "EUR", "kind": "public_transport", "city": "Paris", "route": null, "itemized": true, "people": null}
+}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Not for you{% endblock %}
+{% block content %}
+<div class="card"><h1>This page is not for you</h1>
+<p>It belongs to another role. <a href="{% url 'home' %}">Go back to your own page</a>.</p></div>
+{% endblock %}

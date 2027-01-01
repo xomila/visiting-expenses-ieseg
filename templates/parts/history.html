@@ -1,0 +1,10 @@
+<div class="card">
+  <h2>History</h2>
+  <ul class="history">
+  {% for event in events %}
+    <li><span class="muted">{{ event.at|date:"D j M Y, H:i" }}</span> · <strong>{{ event.action|capfirst }}</strong>
+      {% if event.by %}by {{ event.by.get_full_name|default:event.by.username }}{% endif %}
+      {% if event.message %}<div class="small">{{ event.message|linebreaksbr }}</div>{% endif %}</li>
+  {% empty %}<li class="muted">Nothing yet.</li>{% endfor %}
+  </ul>
+</div>

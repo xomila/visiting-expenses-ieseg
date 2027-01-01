@@ -1,0 +1,37 @@
+{% load claims_tags %}
+<div class="card">
+  <h2>Budget lines</h2>
+  {% if totals.not_built %}
+  <p class="muted">The FAO's rules are not built yet (mission 3). The budget lines, their limits and the two invoices will appear here.</p>
+  {% elif totals.lines %}
+  <table>
+    <thead><tr><th>Budget line</th><th>Invoice</th><th class="num">Counted</th><th class="num">Limit</th><th class="num">Left</th></tr></thead>
+    <tbody>
+    {% for line in totals.lines %}
+      <tr>
+        <td>{{ line.envelope.name }}
+          {% if line.cap is not None %}<div class="bar {{ line.state }}" role="img" aria-label="{{ line.percent }}% of the limit"><span style="width: {{ line.percent }}%"></span></div>{% endif %}
+        </td>
+        <td>{{ line.envelope.invoice }}</td>
+        <td class="num">{{ line.used|euros }}</td>
+        <td class="num">{% if line.cap is None %}<span class="muted">no limit</span>{% else %}{{ line.cap|euros }}{% endif %}</td>
+        <td class="num">{% if line.cap is None %}<span class="muted">-</span>{% elif line.state == "over" %}<strong style="color: var(--red)">{{ line.over|euros }} over</strong>{% else %}{{ line.remaining|euros }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% include "parts/alerts.html" with alerts=claim_alerts %}
+  {% else %}
+  <p class="muted">No expense yet.</p>
+  {% endif %}
+</div>
+{% if not totals.not_built %}
+<div class="invoices" style="margin-bottom: 1.25rem">
+  <div class="invoice{% if claim.status == 'approved' or claim.status == 'invoiced' or claim.status == 'paid' %} go{% endif %}">
+    <div class="small muted">Invoice 1, travel</div><div class="amount">{{ totals.invoice1|euros }}</div></div>
+  <div class="invoice{% if claim.status == 'approved' or claim.status == 'invoiced' or claim.status == 'paid' %} go{% endif %}">
+    <div class="small muted">Invoice 2, stay</div><div class="amount">{{ totals.invoice2|euros }}</div></div>
+  <div class="invoice"><div class="small muted">Paid in total</div><div class="amount">{{ totals.claimed|euros }}</div>
+    {% if totals.over %}<div class="small">{{ totals.over|euros }} above the limits</div>{% endif %}</div>
+</div>
+{% endif %}

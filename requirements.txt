@@ -1,0 +1,11 @@
+Django==6.1.4
+psycopg[binary]==3.3.9
+dj-database-url==3.1.2
+python-dotenv==1.2.4
+whitenoise==6.12.0
+gunicorn==27.0.1
+groq==1.7.0
+pillow==13.0.0
+pypdfium2==5.15.2
+django-storages[s3]==1.14.6
+openpyxl==3.1.5

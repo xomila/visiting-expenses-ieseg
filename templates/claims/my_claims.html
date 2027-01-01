@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load claims_tags %}
+{% block title %}My claims{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1><span class="hl">My claims</span></h1>
+    <p class="muted">One claim for each teaching visit: add its receipts, send it to the FAO, follow the answer.</p></div>
+  <a class="btn btn-main" href="{% url 'new_claim' %}">+ New claim</a>
+</div>
+<nav class="tabs" aria-label="Filter by status">
+  <a href="?" class="{% if not status %}on{% endif %}">All</a>
+  {% for code, label in statuses %}{% if code in counts %}
+  <a href="?status={{ code }}" class="{% if status == code %}on{% endif %}">{{ label }} <span class="count">{{ counts|get_item:code }}</span></a>
+  {% endif %}{% endfor %}
+</nav>
+<div class="card">
+  {% if rows %}
+  <table>
+    <thead><tr><th>Status</th><th>No.</th><th>Claim</th><th class="num">Receipts</th><th class="num">Paid</th><th class="num">You can invoice</th></tr></thead>
+    <tbody>
+    {% for claim, totals in rows %}
+      <tr data-href="{% url 'claim' claim.pk %}">
+        <td>{% status claim %}</td>
+        <td>#{{ claim.pk }}</td>
+        <td><a href="{% url 'claim' claim.pk %}"><strong>{{ claim.title }}</strong></a>
+          <div class="small muted">{{ claim.first_day|date:"j M" }} to {{ claim.last_day|date:"j M Y" }} · {{ claim.get_origin_display }}</div></td>
+        <td class="num">{{ claim.expense_count }}</td>
+        <td class="num">{{ totals.claimed|euros }}</td>
+        <td class="num">{{ totals.payable|euros }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty"><p><strong>No claim here yet.</strong></p>
+    <p>A claim gathers the receipts of one teaching visit: travel, hotel, meals, local transport.</p>
+    <a class="btn btn-main" href="{% url 'new_claim' %}">Start my first claim</a></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load claims_tags %}
+{% block title %}{{ claim.title }}{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <p class="small muted" style="margin:0"><a href="{% url 'my_claims' %}">My claims</a> / #{{ claim.pk }}</p>
+    <h1>{{ claim.title }} {% status claim %}</h1>
+    <p class="muted" style="margin:0">{{ claim.first_day|date:"l j F" }} to {{ claim.last_day|date:"l j F Y" }} · {{ claim.get_origin_display }}</p>
+  </div>
+  {% if claim.editable %}
+  <div class="actions">
+    <a class="btn" href="{% url 'edit_claim' claim.pk %}">Change dates or title</a>
+    {% if claim.status == "draft" %}
+    <form class="inline" method="post" action="{% url 'delete_claim' claim.pk %}">{% csrf_token %}<button class="btn btn-danger" type="submit">Delete the claim</button></form>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% if claim.status == "changes" %}
+<div class="msg msg-warning"><strong>The FAO asks for changes:</strong><br>{{ claim.fao_message|linebreaksbr }}
+  <br>Change what is needed below, then submit the claim again.</div>
+{% elif claim.status == "submitted" %}
+<div class="msg msg-info">The FAO is reviewing this claim. You will see its answer here.</div>
+{% elif claim.status == "approved" %}
+<div class="card big-go">
+  <h2>GO from the FAO</h2>
+  <p>You can now upload your invoices in Webaurion, with these amounts:</p>
+  <div class="invoices">
+    <div class="invoice go"><div class="small muted">Invoice 1, travel</div><div class="amount">{{ totals.invoice1|euros }}</div></div>
+    <div class="invoice go"><div class="small muted">Invoice 2, stay</div><div class="amount">{{ totals.invoice2|euros }}</div></div>
+  </div>
+  <form method="post" action="{% url 'mark_invoiced' claim.pk %}" style="margin-top: 1rem">{% csrf_token %}
+    <button class="btn btn-main" type="submit">I have uploaded my invoices in Webaurion</button></form>
+</div>
+{% elif claim.status == "invoiced" %}
+<div class="msg msg-info">Your invoices are in Webaurion. The FAO will mark this claim as reimbursed.</div>
+{% elif claim.status == "paid" %}
+<div class="msg msg-success">Reimbursed on {{ claim.paid_at|date:"j F Y" }}: {{ totals.payable|euros }}.</div>
+{% endif %}
+
+<div class="grid-side">
+  <div>
+    <div class="card">
+      <div class="head" style="margin-bottom:.6rem"><h2>Receipts</h2>
+        {% if claim.editable %}<a class="btn btn-main" href="{% url 'add_expense' claim.pk %}">+ Add a receipt</a>{% endif %}</div>
+      {% if expenses %}
+      <table>
+        <thead><tr><th></th><th>Expense</th><th class="num">Paid</th></tr></thead>
+        <tbody>
+        {% for expense, alerts in expenses %}
+          <tr data-href="{% url 'expense' claim.pk expense.pk %}" id="expense-{{ expense.pk }}">
+            <td style="width:5rem">{% include "parts/thumb.html" %}</td>
+            <td><a href="{% url 'expense' claim.pk expense.pk %}"><strong>{{ expense.category.icon }} {{ expense.vendor|default:"Receipt to check" }}</strong></a>
+              <div class="small muted">{{ expense.date|date:"D j M Y"|default:"no date" }} · {{ expense.category.name|default:"no category" }}{% if expense.envelope and expense.envelope.name != expense.category.name %} · {{ expense.envelope.name }}{% endif %}</div>
+              {% if expense.decision != "pending" %}<div style="margin-top:.25rem">{% decision expense %}
+                {% if expense.decision == "partial" %} {{ expense.accepted_amount|euros }}{% endif %}
+                {% if expense.decision_reason %}<span class="small">{{ expense.decision_reason }}</span>{% endif %}</div>{% endif %}
+              {% include "parts/alerts.html" %}</td>
+            <td class="num">{{ expense.amount|euros|default:"?" }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty"><p>No receipt yet.</p>{% if claim.editable %}<a class="btn btn-main" href="{% url 'add_expense' claim.pk %}">Add the first receipt</a>{% endif %}</div>
+      {% endif %}
+    </div>
+    {% if claim.editable %}
+    <div class="card">
+      <h2>Send to the FAO</h2>
+      {% if blocking %}
+        <p>Before you can submit:</p>
+        <ul class="alerts">{% for problem in blocking %}<li class="alert alert-warning">{{ problem }}</li>{% endfor %}</ul>
+      {% else %}
+        <p>Everything is ready. Once submitted, the claim is locked until the FAO answers.</p>
+        <form method="post" action="{% url 'submit_claim' claim.pk %}">{% csrf_token %}
+          <button class="btn btn-main" type="submit">Submit to the FAO</button></form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  <div>
+    {% include "parts/budget.html" %}
+    {% include "parts/history.html" %}
+  </div>
+</div>
+{% endblock %}

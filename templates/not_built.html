@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Not built yet{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 52rem">
+  <p class="small muted" style="margin:0">Mission {{ mission }}</p>
+  <h1><span class="hl">{{ title }}</span></h1>
+  <p>This page is a gap in the starter kit: your team builds it.</p>
+  <h2>What it should do</h2>
+  <ul>{% for item in todo %}<li>{{ item }}</li>{% endfor %}</ul>
+  <p class="small muted">Prompt cards: <code>docs/PROMPTS.md</code>, mission {{ mission }}.
+    {% if test %}When it works, this passes: <code>python manage.py test {{ test }}</code>{% endif %}</p>
+  {% if back %}<a class="btn" href="{{ back }}">Back</a>{% endif %}
+</div>
+{% endblock %}

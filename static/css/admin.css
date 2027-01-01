@@ -1,0 +1,29 @@
+/* The admin in IÉSEG colours: navy bars, yellow accents. */
+:root, html[data-theme="light"] {
+  --primary: #001F44;
+  --secondary: #001F44;
+  --accent: #FFDD00;
+  --primary-fg: #FFFFFF;
+  --header-color: #FFFFFF;
+  --header-branding-color: #FFFFFF;
+  --header-bg: #001F44;
+  --header-link-color: #FFFFFF;
+  --breadcrumbs-bg: #0B2E5C;
+  --link-fg: #001F44;
+  --link-hover-color: #0B2E5C;
+  --link-selected-fg: #001F44;
+  --button-bg: #001F44;
+  --button-hover-bg: #0B2E5C;
+  --default-button-bg: #001F44;
+  --default-button-hover-bg: #0B2E5C;
+  --object-tools-bg: #001F44;
+  --object-tools-hover-bg: #0B2E5C;
+  --selected-row: #FFFBE0;
+  --font-family-primary: "Source Sans 3", Arial, sans-serif;
+}
+@font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; src: url("../fonts/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+#site-name a { font-weight: 700; letter-spacing: .02em; }
+#site-name .back-office { color: #FFDD00; font-size: .8em; text-transform: uppercase; margin-left: .4em; }
+#header { border-bottom: 4px solid #FFDD00; }
+.to-desk { color: #FFFFFF !important; margin-left: 1rem; font-weight: 700; }

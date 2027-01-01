@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="login-box">
+  <div class="card">
+    <h1><span class="hl">Visiting expenses</span></h1>
+    <p class="muted">Send your receipts to IÉSEG's FAO, follow their review, then invoice in Webaurion.</p>
+    {% if form.errors %}<p class="msg msg-error">Your username and password didn't match. Please try again.</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <div class="field"><label for="id_username">Username</label>{{ form.username }}</div>
+      <div class="field"><label for="id_password">Password</label>{{ form.password }}</div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-main" type="submit">Log in</button>
+    </form>
+  </div>
+  <p class="small muted">Visiting professors: the FAO creates your account and gives you a first password.
+    Forgot it? Ask the FAO to reset it.</p>
+</div>
+{% endblock %}

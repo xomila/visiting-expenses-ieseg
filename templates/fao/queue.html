@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load claims_tags %}
+{% block title %}Claims{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1><span class="hl">Claims</span></h1>
+    <p class="muted">Oldest first. {{ drafts }} claim(s) still being written by professors are not shown.</p></div>
+  <form method="get" class="actions">
+    <input type="hidden" name="status" value="{{ status }}">
+    <label class="sr" for="q">Search</label>
+    <input id="q" type="search" name="q" value="{{ search }}" placeholder="Professor or claim" style="width: 16rem">
+    <button class="btn" type="submit">Search</button>
+  </form>
+</div>
+<nav class="tabs" aria-label="Filter by status">
+  {% for code, label in queues %}
+  <a href="?status={{ code }}" class="{% if status == code %}on{% endif %}">{{ label }}{% if code != "all" %} <span class="count">{{ counts|get_item:code }}</span>{% endif %}</a>
+  {% endfor %}
+</nav>
+<div class="card">
+  {% if rows %}
+  <table>
+    <thead><tr><th>Status</th><th>Professor</th><th>Claim</th><th class="num">Receipts</th><th class="num">Paid</th><th class="num">Can invoice</th><th>Look at</th></tr></thead>
+    <tbody>
+    {% for claim, totals, warnings in rows %}
+      <tr data-href="{% url 'review' claim.pk %}">
+        <td>{% status claim %}<div class="small muted">{{ claim.submitted_at|date:"j M, H:i" }}</div></td>
+        <td><strong>{{ claim.professor.get_full_name|default:claim.professor.username }}</strong></td>
+        <td><a href="{% url 'review' claim.pk %}">#{{ claim.pk }} {{ claim.title }}</a>
+          <div class="small muted">{{ claim.first_day|date:"j M" }} to {{ claim.last_day|date:"j M Y" }} · {{ claim.get_origin_display }}</div></td>
+        <td class="num">{{ claim.expense_count }}</td>
+        <td class="num">{{ totals.claimed|euros }}</td>
+        <td class="num">{{ totals.payable|euros }}</td>
+        <td>{% if warnings %}<span class="pill pill-partial">{{ warnings }} over or close to a limit</span>{% else %}<span class="muted small">-</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">Nothing here{% if search %} for "{{ search }}"{% endif %}.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}No access yet{% endblock %}
+{% block content %}
+<div class="card"><h1>Your account has no role yet</h1>
+<p>Ask the FAO to put you in the group <strong>Professors</strong>, or the superadmin to put you in the group <strong>FAO</strong>.</p>
+{% if user.is_staff %}<p><a class="btn" href="{% url 'admin:index' %}">Open the back office</a></p>{% endif %}</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<div class="head"><h1><span class="hl">Help</span></h1></div>
+<div class="grid2">
+  <div class="card stack">
+    <h2>For visiting professors</h2>
+    <p><strong>1. One claim per visit.</strong> Click <em>New claim</em>, give the dates of your teaching visit and where you travel from.</p>
+    <p><strong>2. One receipt per expense.</strong> Photograph or drop each receipt: train or plane ticket, hotel bill, meals, local transport. The app reads the date, the vendor and the amount. Check them, choose the category, save.</p>
+    <p><strong>3. Submit.</strong> The FAO checks each receipt against IÉSEG's policy. It may accept, accept part of an expense (for example your share of a dinner for two) or refuse one (for example a card slip without the itemised bill).</p>
+    <p><strong>4. GO.</strong> When the FAO approves, your claim shows the two amounts to invoice in Webaurion: Invoice 1 for travel, Invoice 2 for your stay.</p>
+    <p class="small muted">Amounts are in euros. A receipt in another currency: enter what your bank charged, in euros.</p>
+  </div>
+  <div class="card stack">
+    <h2>Budget lines and limits</h2>
+    <p>Each expense counts in one budget line of IÉSEG's policy: travel from Europe or from outside Europe, a week in Lille, a week in Paris, the weekend, trains between the campuses, visa fees.</p>
+    <p>Hotel, meals and local transport on a Saturday or a Sunday count in the Weekend line. The app warns when a line goes above its limit; above the limit is not reimbursed.</p>
+    <h2>Your receipts</h2>
+    <p>Only you and the FAO can see your receipts. They are deleted {{ days }} days after your claim is reimbursed; the amounts stay.</p>
+  </div>
+</div>
+{% endblock %}

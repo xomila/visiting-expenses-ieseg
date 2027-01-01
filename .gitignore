@@ -1,0 +1,10 @@
+# Your secrets: never on GitHub, never in the zip you hand in
+.env
+
+# Rebuilt on every computer, so never on GitHub either
+.venv/
+venv/
+__pycache__/
+staticfiles/
+media/
+db.sqlite3
